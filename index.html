@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImagineArt — Home</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F8F5FF;
+  --sb:#FFFFFF;
+  --bp:#ededed;
+  --bs:#e0e0e0;
+  --t1:#0f0f0f;
+  --t2:#525252;
+  --t3:rgba(15,15,15,0.5);
+  --pur:#6929c4;
+  --pur-bg:rgba(165,110,255,0.15);
+  --active:#f7f7f7;
+  --sbw:256px;
+  --r:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:var(--bg);display:flex;height:100vh;overflow:hidden;color:var(--t1)}
+
+/* ─── SIDEBAR ─── */
+.sb{width:var(--sbw);height:100vh;background:var(--sb);border-right:1px solid var(--bp);display:flex;flex-direction:column;flex-shrink:0;padding:12px}
+
+.sb-logo{display:flex;align-items:center;justify-content:space-between;height:40px;padding:8px 6px;margin-bottom:0}
+.logo-img{height:24px;width:auto;display:block}
+.sb-collapse{width:32px;height:32px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;padding:7px;flex-shrink:0}
+.sb-collapse:hover{background:var(--active)}
+.sb-collapse img{width:18px;height:18px;display:block}
+
+.ws-btn{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--bs);border-radius:var(--r);background:#fff;cursor:pointer;width:100%;text-align:left;margin:12px 0;box-shadow:0 2px 4px rgba(176,175,175,.16)}
+.ws-btn:hover{border-color:#c4c4c4}
+.ws-img{width:18px;height:18px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.ws-name{font-size:14px;font-weight:500;color:var(--t1);flex:1;letter-spacing:.02em;line-height:20px}
+.ws-chev{width:16px;height:16px;flex-shrink:0;opacity:.5;color:var(--t2)}
+
+.sb-nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.sb-nav::-webkit-scrollbar{display:none}
+.nav-sec{display:flex;flex-direction:column;gap:4px}
+
+.nlbl{font-size:14px;font-weight:500;color:var(--t3);padding:0 4px;height:20px;display:flex;align-items:center;letter-spacing:.03em;line-height:20px}
+
+.ni{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:var(--r);cursor:pointer;font-size:14px;color:var(--t2);transition:background .1s;user-select:none;line-height:20px;letter-spacing:.03em}
+.ni:hover{background:var(--active);color:var(--t1)}
+.ni.active{background:var(--active);color:var(--t1)}
+.ni-icon{width:16px;height:16px;display:block;flex-shrink:0;object-fit:contain}
+.ni-ext{margin-left:auto;width:14px;height:14px;opacity:.45;flex-shrink:0;color:var(--t2)}
+
+.sb-bot{border-top:1px solid var(--bp);padding-top:8px;display:flex;align-items:center;gap:0;flex-shrink:0}
+.ib{width:32px;height:32px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;padding:7px;flex-shrink:0}
+.ib:hover{background:var(--active)}
+.ib img{width:18px;height:18px;display:block;object-fit:contain}
+
+/* ─── MAIN ─── */
+.main{flex:1;height:100vh;overflow-y:auto;display:flex;flex-direction:column;min-width:0;position:relative}
+.main::-webkit-scrollbar{width:5px}
+.main::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}
+
+/* ─── GRADIENT BLOB (top-right, very subtle) ─── */
+.hero-blob{position:fixed;top:-20px;right:0;width:620px;height:260px;background:radial-gradient(ellipse at 70% 30%,rgba(182,110,255,0.22) 0%,rgba(200,162,255,0.11) 42%,transparent 68%);filter:blur(80px);pointer-events:none;border-radius:50%;z-index:0}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;align-items:center;justify-content:flex-end;padding:16px 16px 4px 48px;gap:8px;flex-shrink:0}
+.tb-ico{width:32px;height:32px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:7px}
+.tb-ico:hover{background:rgba(0,0,0,.04)}
+.tb-ico img{width:18px;height:18px;display:block;object-fit:contain}
+
+.upgrade-btn{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--pur-bg);border-radius:12px;font-size:14px;font-weight:500;color:var(--pur);cursor:pointer;border:none;height:32px;letter-spacing:.03em}
+.upgrade-btn:hover{background:rgba(165,110,255,.22)}
+.upgrade-btn img{width:16px;height:16px}
+
+.pers-btn{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border:1px solid var(--bs);border-radius:12px;font-size:14px;font-weight:500;color:var(--t1);cursor:pointer;height:32px;letter-spacing:.03em}
+.pers-btn:hover{border-color:#c4c4c4;background:#fafafa}
+.pers-btn .ws-img2{width:16px;height:16px;border-radius:4px;object-fit:cover}
+.pers-btn .chev{width:14px;height:14px;opacity:.5;flex-shrink:0;color:var(--t2)}
+
+.avatar-wrap{width:32px;height:32px;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid var(--bp);flex-shrink:0}
+.avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ─── HERO ─── */
+.hero{padding:48px 48px 40px 96px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:relative;z-index:1}
+.hero-greet{font-size:14px;color:var(--t2);margin-bottom:4px;letter-spacing:.02em}
+.hero-h1{font-size:30px;font-weight:600;color:var(--t1);line-height:1.2;letter-spacing:-.015em;margin-bottom:4px}
+.hero-sub{font-size:14px;color:var(--t3)}
+
+.cta-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f0f0f;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:500;cursor:pointer;transition:opacity .15s;white-space:nowrap;flex-shrink:0;letter-spacing:.01em;height:40px}
+.cta-btn:hover{opacity:.85}
+.cta-btn img{width:18px;height:18px}
+
+/* ─── SECTIONS ─── */
+.sec{padding:0 48px 28px;position:relative;z-index:1}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}
+.sec-ttl{font-size:16px;font-weight:600;color:var(--t1);white-space:nowrap}
+
+/* ─── FILTERS ─── */
+.filters{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.fpill{padding:5px 12px;border-radius:20px;border:1px solid var(--bp);background:#fff;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;transition:all .1s;user-select:none;height:32px;display:flex;align-items:center}
+.fpill:hover{border-color:#bbb;color:var(--t1)}
+.fpill.active{background:#fff;border-color:var(--t1);color:var(--t1);font-weight:600}
+.browse-pill{display:flex;align-items:center;gap:3px;padding:5px 12px;border-radius:20px;background:#fff;border:1px solid var(--bp);font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;transition:all .1s;height:32px}
+.browse-pill:hover{border-color:#bbb;color:var(--t1)}
+
+/* ─── TEMPLATE CARDS ─── */
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tc{background:#fff;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .18s;border:1px solid var(--bp)}
+.tc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tc img.tc-img{width:100%;height:120px;object-fit:cover;display:block}
+.tc-body{padding:8px 10px 12px}
+.tc-name{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:3px}
+.tc-desc{font-size:11px;color:var(--t3);line-height:1.5}
+
+/* ─── TWO COL ─── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+/* ─── BRAND KITS ─── */
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:320px}
+.bk-card{border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .18s;position:relative}
+.bk-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.bk-new{background:#fff;border:1.5px dashed #d4d4d4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.bk-new:hover{border-color:#999}
+.plus-c{width:40px;height:40px;border-radius:50%;background:#0f0f0f;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:300;line-height:1}
+.bk-lbl{font-size:13px;font-weight:400;color:var(--t2)}
+.bk-img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 40%,transparent);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.bk-name{font-size:13px;font-weight:600;color:#fff}
+
+/* ─── INTEGRATIONS ─── */
+.int-list{display:flex;flex-direction:column;gap:8px}
+.int-card{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--bp);cursor:pointer;transition:all .15s}
+.int-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.07);transform:translateY(-1px)}
+.int-r1{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.int-logo{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.int-name{font-size:14px;font-weight:600;color:var(--t1)}
+.int-desc{font-size:12px;color:var(--t3);padding-left:38px;margin-bottom:8px;line-height:1.4}
+.int-tags{display:flex;gap:6px;padding-left:38px}
+.int-tag{padding:2px 8px;border-radius:4px;background:#F3F4F6;font-size:11px;font-weight:500;color:var(--t2)}
+.exp-all{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--t1);cursor:pointer;margin-top:4px;transition:.12s}
+.exp-all:hover{color:var(--t2)}
+
+/* ─── TUTORIALS ─── */
+.tut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tut-c{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;height:190px;transition:all .18s}
+.tut-c:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.tut-c img{width:100%;height:100%;object-fit:cover;display:block}
+.tut-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 25%,rgba(0,0,0,.72));padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.tut-badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:rgba(255,255,255,.9);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.tut-ttl{font-size:14px;font-weight:700;color:#fff;line-height:1.3;padding-right:38px}
+.play-btn{position:absolute;bottom:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center}
+
+/* ─── MODAL ─── */
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);z-index:999;align-items:center;justify-content:center}
+.modal-wrap.open{display:flex}
+.modal{background:#fff;border-radius:18px;padding:28px;width:460px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-ttl{font-size:18px;font-weight:700;margin-bottom:5px;color:var(--t1)}
+.modal-sub{font-size:13px;color:var(--t3);margin-bottom:18px}
+.modal-inp{width:100%;padding:10px 13px;border:1.5px solid var(--bp);border-radius:var(--r);font-size:13px;outline:none;margin-bottom:14px;transition:.12s;font-family:inherit;color:var(--t1)}
+.modal-inp:focus{border-color:#999}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end}
+.m-cancel{padding:8px 16px;border-radius:var(--r);border:1px solid var(--bp);background:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--t1)}
+.m-cancel:hover{background:#f9f9f9}
+.m-create{padding:8px 16px;border-radius:var(--r);border:none;background:#0f0f0f;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.m-create:hover{opacity:.85}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sb">
+
+  <!-- Logo row -->
+  <div class="sb-logo">
+    <!-- Logo: icon occupies left 15.48% of 152px ≈ 23.5px; text starts at 22.11% ≈ 33.6px -->
+    <div style="position:relative;width:152px;height:24px;overflow:hidden;flex-shrink:0">
+      <div style="position:absolute;top:0;left:0;right:84.52%;bottom:1.75%;overflow:hidden">
+        <img src="https://www.figma.com/api/mcp/asset/e7e2fa15-b7da-43f9-9cbb-a94f97733fce" alt="" style="width:100%;height:100%;object-fit:contain;object-position:left center">
+      </div>
+      <div style="position:absolute;top:6.31%;left:22.11%;right:0;bottom:0;overflow:hidden">
+        <img src="https://www.figma.com/api/mcp/asset/e453cca2-8eef-4ad7-b7eb-94b4651b19db" alt="ImagineArt" style="width:100%;height:100%;object-fit:contain;object-position:left center">
+      </div>
+    </div>
+    <button class="sb-collapse"><img src="https://www.figma.com/api/mcp/asset/b7b92e9f-079d-476f-8557-24cae41f3d6a" alt=""/></button>
+  </div>
+
+  <!-- Workspace -->
+  <button class="ws-btn">
+    <img class="ws-img" src="https://www.figma.com/api/mcp/asset/e3f9ea56-1107-44f9-98c8-29d87d42e167" alt=""/>
+    <span class="ws-name">Enterprise Platform</span>
+    <svg class="ws-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5l3-3 3 3"/><path d="M5 9.5l3 3 3-3"/></svg>
+  </button>
+
+  <!-- Nav -->
+  <nav class="sb-nav">
+    <div class="nav-sec">
+      <div class="ni active" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/b6f411fd-6d39-4ac6-9f54-99b26afba200" alt=""/>
+        Home
+      </div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/062bec69-bcab-4766-addd-fc00dd77839b" alt=""/>
+        Projects
+      </div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/b75d162a-9a03-4dfe-89dc-2ad3d2c2786b" alt=""/>
+        Apps
+      </div>
+    </div>
+
+    <div class="nav-sec">
+      <div class="nlbl">Configure</div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/7a8d6751-41f0-4cf1-9767-403b513fbeed" alt=""/>
+        Brand Kits
+      </div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/f3c0c49d-6def-41f8-8e82-99018a2fdc7d" alt=""/>
+        Moodboards
+      </div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/736ef0d6-6a30-41f2-afd7-fce83357d104" alt=""/>
+        Integrations
+      </div>
+    </div>
+
+    <div class="nav-sec">
+      <div class="nlbl">Brand</div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/8f2abf83-cb35-4dae-b7de-c149adc5d05e" alt=""/>
+        Publisher
+      </div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/b75d162a-9a03-4dfe-89dc-2ad3d2c2786b" alt=""/>
+        Analytics
+      </div>
+    </div>
+
+    <div class="nav-sec">
+      <div class="nlbl">More</div>
+      <div class="ni" onclick="setNav(this)">
+        <img class="ni-icon" src="https://www.figma.com/api/mcp/asset/6d9cd880-c5f4-40a7-ba74-83cf596cdf4a" alt=""/>
+        Chatly
+        <svg class="ni-ext" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.5H2a.5.5 0 00-.5.5v9a.5.5 0 00.5.5h9a.5.5 0 00.5-.5V8.5"/><path d="M8 1.5h4.5m0 0v4.5m0-4.5L6 7.5"/></svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bottom icons -->
+  <div class="sb-bot">
+    <button class="ib"><img src="https://www.figma.com/api/mcp/asset/468e36d0-1498-4b3f-b968-987f2cfd179f" alt="Help"/></button>
+    <button class="ib"><img src="https://www.figma.com/api/mcp/asset/6a39e715-3e62-45aa-ba32-95887bf71f44" alt="Settings"/></button>
+    <button class="ib"><img src="https://www.figma.com/api/mcp/asset/d3e3a60e-3a7c-412d-b2ab-48bc2f095d61" alt="Mobile"/></button>
+    <button class="ib"><img src="https://www.figma.com/api/mcp/asset/ff4b4ffa-a500-49de-9ab2-6e6bed76a670" alt="Reddit"/></button>
+    <button class="ib"><img src="https://www.figma.com/api/mcp/asset/b013171e-88fe-455b-aeef-390f82c7e95e" alt="Discord"/></button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+  <!-- Gradient blob — top-right subtle purple glow -->
+  <div class="hero-blob" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="tb-ico"><img src="https://www.figma.com/api/mcp/asset/4860d4e5-6419-4304-899b-082c92c56dbd" alt="Search"/></div>
+    <button class="upgrade-btn">
+      <img src="https://www.figma.com/api/mcp/asset/d8fba4ed-4839-4f81-a4a7-b9ec7313e41c" alt=""/>
+      Upgrade
+    </button>
+    <button class="pers-btn">
+      <img class="ws-img2" src="https://www.figma.com/api/mcp/asset/2e14ddd0-a82e-4f1a-9488-5266c7adf83d" alt=""/>
+      Personal
+      <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg>
+    </button>
+    <div class="tb-ico"><img src="https://www.figma.com/api/mcp/asset/c7de9457-e256-42af-9d06-0469e69c8359" alt="Messages"/></div>
+    <div class="tb-ico" style="position:relative">
+      <img src="https://www.figma.com/api/mcp/asset/3a6bd9ce-cd7f-42d4-a0eb-b415a07fd2dc" alt="Notifications"/>
+      <img src="https://www.figma.com/api/mcp/asset/f1318c71-eb97-4895-b2ad-92a12ca77afb" alt="" style="position:absolute;top:6px;right:6px;width:7px;height:7px"/>
+    </div>
+    <div class="avatar-wrap">
+      <img src="https://www.figma.com/api/mcp/asset/a27234ae-0e12-4551-8402-9922aedc4e67" alt="Asad"/>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <p class="hero-greet">Good Morning Asad!</p>
+      <h1 class="hero-h1">What are we creating today?</h1>
+      <p class="hero-sub">Pick a project type to get started instantly, or describe your need</p>
+    </div>
+    <button class="cta-btn" onclick="openModal()">
+      <img src="https://www.figma.com/api/mcp/asset/39469a88-24c3-43c3-be19-01021ba5a16d" alt=""/>
+      Create New Workflow
+    </button>
+  </div>
+
+  <!-- Templates -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-ttl">Start with a template</span>
+      <div class="filters">
+        <div class="fpill active" onclick="setFilter(this)">Fashion</div>
+        <div class="fpill" onclick="setFilter(this)">UGC</div>
+        <div class="fpill" onclick="setFilter(this)">Product Design</div>
+        <div class="fpill" onclick="setFilter(this)">Character Design</div>
+        <div class="fpill" onclick="setFilter(this)">Posters &amp; Ads</div>
+        <div class="fpill" onclick="setFilter(this)">Branding</div>
+        <div class="browse-pill">Browse All <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5h9M8 3l3.5 3.5L8 10"/></svg></div>
+      </div>
+    </div>
+    <div class="tgrid">
+      <div class="tc">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&h=280&fit=crop&q=90" alt="E Commerce"/>
+        <div class="tc-body"><div class="tc-name">E Commerce</div><div class="tc-desc">Ecommerce workflow template to automate and manage store ops.</div></div>
+      </div>
+      <div class="tc">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=280&fit=crop&q=90" alt="Fashion and Ads"/>
+        <div class="tc-body"><div class="tc-name">Fashion and Ads</div><div class="tc-desc">Workflows for creating fashion content and running ad campaigns.</div></div>
+      </div>
+      <div class="tc">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=500&h=280&fit=crop&q=90" alt="Brand Identity"/>
+        <div class="tc-body"><div class="tc-name">Brand Identity and Design</div><div class="tc-desc">Build consistent visual identity systems and design assets.</div></div>
+      </div>
+      <div class="tc">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=280&fit=crop&q=90" alt="Fashion Design"/>
+        <div class="tc-body"><div class="tc-name">Fashion Design</div><div class="tc-desc">From concept to editorial — end-to-end fashion visual workflows.</div></div>
+      </div>
+      <div class="tc">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&h=280&fit=crop&q=90" alt="Cinematic Videos"/>
+        <div class="tc-body"><div class="tc-name">Cinematic Videos</div><div class="tc-desc">Workflows for creating cinematic video and motion content.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Kits + Integrations -->
+  <div class="sec">
+    <div class="two-col">
+      <div>
+        <div class="sec-hdr"><span class="sec-ttl">Brand Kits</span></div>
+        <div class="bk-grid">
+          <div class="bk-card bk-new" onclick="openModal()">
+            <div class="plus-c">+</div>
+            <div class="bk-lbl">Create new brand-kit</div>
+          </div>
+          <div class="bk-card">
+            <img class="bk-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=380&fit=crop&q=90" alt="Fashion Project"/>
+            <div class="bk-ov"><div class="bk-name">Fashion Project</div></div>
+          </div>
+          <div class="bk-card">
+            <img class="bk-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&h=380&fit=crop&q=90" alt="Luxury Brand"/>
+            <div class="bk-ov"><div class="bk-name">Luxury Brand</div></div>
+          </div>
+          <div class="bk-card">
+            <img class="bk-img" src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=500&h=380&fit=crop&q=90" alt="Website"/>
+            <div class="bk-ov"><div class="bk-name">Website</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-hdr"><span class="sec-ttl">Integrations</span></div>
+        <div class="int-list">
+          <div class="int-card">
+            <div class="int-r1">
+              <div class="int-logo" style="background:#E8F0FE">
+                <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5l3.5 6.1H44L34 29.5H14L4 15.6h16.5z" opacity=".6"/><path fill="#0F9D58" d="M14 29.5l5 8.5H29l5-8.5H14z" opacity=".9"/><path fill="#F4B400" d="M44 15.6H28.5L34 29.5l10-13.9z"/><path fill="#4285F4" d="M4 15.6l10 13.9L19 21l-5-5.4H4z"/><path fill="#EA4335" d="M24 9.5L14 29.5H4L24 9.5z" opacity=".8"/></svg>
+              </div>
+              <div class="int-name">Google Drive</div>
+            </div>
+            <div class="int-desc">Connect Google Drive to sync and manage files in your projects.</div>
+            <div class="int-tags"><span class="int-tag">File Management</span><span class="int-tag">Cloud Storage</span></div>
+          </div>
+          <div class="int-card">
+            <div class="int-r1">
+              <div class="int-logo" style="background:#F5F0FF">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1" y="9.5" width="5" height="5" rx="2.5" fill="#E01E5A"/><rect x="9.5" y="1" width="5" height="5" rx="2.5" fill="#36C5F0"/><rect x="9.5" y="18" width="5" height="5" rx="2.5" fill="#2EB67D"/><rect x="18" y="9.5" width="5" height="5" rx="2.5" fill="#ECB22E"/></svg>
+              </div>
+              <div class="int-name">Slack</div>
+            </div>
+            <div class="int-desc">Connect Google Drive to sync and manage files in your projects.</div>
+            <div class="int-tags"><span class="int-tag">File Management</span><span class="int-tag">Cloud Storage</span></div>
+          </div>
+          <div class="int-card">
+            <div class="int-r1">
+              <div class="int-logo" style="background:#E7F0FD">
+                <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 8H15V5.5h-2c-2.2 0-3.5 1.5-3.5 3.5V11H8v2.5h1.5V21h2.5v-7.5H14l.5-2.5H12V9.5c0-.8.3-1.5 1.5-1.5z" fill="white"/></svg>
+              </div>
+              <div class="int-name">Facebook</div>
+            </div>
+            <div class="int-desc">Connect Google Drive to sync and manage files in your projects.</div>
+            <div class="int-tags"><span class="int-tag">File Management</span><span class="int-tag">Cloud Storage</span></div>
+          </div>
+          <div class="exp-all">Explore All <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10M9 4l3.5 3.5L9 11"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tutorials -->
+  <div class="sec">
+    <div class="sec-hdr"><span class="sec-ttl">Tutorials</span></div>
+    <div class="tut-grid">
+      <div class="tut-c">
+        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=700&h=420&fit=crop&q=90" alt="Old Money Fashion"/>
+        <div class="tut-badge">Tutorial</div>
+        <div class="tut-ov"><div class="tut-ttl">Making of: An Old Money Fashion Campaign</div></div>
+        <div class="play-btn"><svg width="11" height="11" viewBox="0 0 11 11" fill="white"><path d="M3 1.5l6 4-6 4V1.5z"/></svg></div>
+      </div>
+      <div class="tut-c">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&h=420&fit=crop&q=90" alt="Product Photos"/>
+        <div class="tut-badge">Tutorial</div>
+        <div class="tut-ov"><div class="tut-ttl">Create on Brand Product Photography</div></div>
+        <div class="play-btn"><svg width="11" height="11" viewBox="0 0 11 11" fill="white"><path d="M3 1.5l6 4-6 4V1.5z"/></svg></div>
+      </div>
+      <div class="tut-c">
+        <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=700&h=420&fit=crop&q=90" alt="Production Videos"/>
+        <div class="tut-badge">Tutorial</div>
+        <div class="tut-ov"><div class="tut-ttl">Turn Casual Shots into Production Level Videos</div></div>
+        <div class="play-btn"><svg width="11" height="11" viewBox="0 0 11 11" fill="white"><path d="M3 1.5l6 4-6 4V1.5z"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:28px;flex-shrink:0"></div>
+</main>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-wrap" id="modal" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-ttl">Create New Workflow</div>
+    <div class="modal-sub">Name your workflow and choose a starting template</div>
+    <input class="modal-inp" type="text" placeholder="e.g. Summer Fashion Campaign 2026" id="wf-name"/>
+    <div style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:8px">Start from a template</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap" id="modal-cats">
+        <div class="fpill active" onclick="setModalCat(this)" style="font-size:12px;height:28px">Blank</div>
+        <div class="fpill" onclick="setModalCat(this)" style="font-size:12px;height:28px">E Commerce</div>
+        <div class="fpill" onclick="setModalCat(this)" style="font-size:12px;height:28px">Fashion &amp; Ads</div>
+        <div class="fpill" onclick="setModalCat(this)" style="font-size:12px;height:28px">Brand Identity</div>
+        <div class="fpill" onclick="setModalCat(this)" style="font-size:12px;height:28px">Cinematic</div>
+      </div>
+    </div>
+    <div class="modal-acts">
+      <button class="m-cancel" onclick="closeModal()">Cancel</button>
+      <button class="m-create" onclick="createWorkflow()">Create Workflow</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function setNav(el){
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+function setFilter(el){
+  document.querySelectorAll('.sec .fpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function setModalCat(el){
+  document.querySelectorAll('#modal-cats .fpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function openModal(){
+  document.getElementById('modal').classList.add('open');
+  setTimeout(()=>document.getElementById('wf-name').focus(),60);
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+function createWorkflow(){
+  const n=document.getElementById('wf-name').value.trim();
+  if(!n){document.getElementById('wf-name').style.borderColor='#ef4444';return;}
+  closeModal();
+  document.getElementById('wf-name').value='';
+  document.getElementById('wf-name').style.borderColor='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
